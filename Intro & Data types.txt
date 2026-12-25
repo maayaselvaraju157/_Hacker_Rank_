@@ -1,0 +1,128 @@
+1)LIST COMPREHENSION
+
+x = int(input())
+y = int(input())
+z = int(input())
+n = int(input())
+
+result = [[i, j, k]
+          for i in range(x + 1)
+          for j in range(y + 1)
+          for k in range(z + 1)
+          if i + j + k != n]
+
+print(result)
+
+2)NESTED IF
+
+students = []
+
+for _ in range(int(input())):
+    name = input()
+    grade = float(input())
+    students.append([name, grade])
+
+grades = sorted(set([student[1] for student in students]))
+
+second_lowest = grades[1]
+
+names = [student[0] for student in students
+         if student[1] == second_lowest]
+
+for name in sorted(names):
+    print(name)
+
+3)FINDING THE PERCENTAGE 
+if __name__ == '__main__':
+    n = int(input())
+    student_marks = {}
+
+    for _ in range(n):
+        name, *line = input().split()
+        scores = list(map(float, line))
+        student_marks[name] = scores
+
+    query_name = input()
+
+    marks = student_marks[query_name]
+    average = sum(marks) / len(marks)
+
+    print(f"{average:.2f}")
+
+4)DOT AND CROSS
+import numpy
+
+n = int(input())
+
+A = []
+for _ in range(n):
+    A.append(list(map(int, input().split())))
+
+B = []
+for _ in range(n):
+    B.append(list(map(int, input().split())))
+
+A = numpy.array(A)
+B = numpy.array(B)
+
+print(numpy.dot(A, B))
+
+5)LIST
+if __name__ == '__main__':
+    N = int(input())
+    my_list = []
+
+    for _ in range(N):
+        command = input().split()
+
+        if command[0] == "insert":
+            my_list.insert(int(command[1]), int(command[2]))
+
+        elif command[0] == "print":
+            print(my_list)
+
+        elif command[0] == "remove":
+            my_list.remove(int(command[1]))
+
+        elif command[0] == "append":
+            my_list.append(int(command[1]))
+
+        elif command[0] == "sort":
+            my_list.sort()
+
+        elif command[0] == "pop":
+            my_list.pop()
+
+        elif command[0] == "reverse":
+            my_list.reverse()
+
+
+6)HASH TABLE 
+if __name__ == '__main__':
+    n = int(raw_input())
+    integer_list = map(int, raw_input().split())
+    t = tuple(integer_list)
+    print(hash(t))
+
+7)SUM AND PROD
+import numpy
+
+n, m = map(int, input().split())
+
+arr = numpy.array([input().split() for _ in range(n)], int)
+
+sum_result = numpy.sum(arr, axis=0)
+
+print(numpy.prod(sum_result))
+
+ALSO COMPLETED
+8)SAY HELLO!
+9)PYTHON IF ELSE
+10)ARITHMETIC OPERATORS
+11)PYTHON:DIVISION
+12)LOOPS
+13)WRITE A FUNCTION
+14)PRINT FUNCTION
+15)FIND THE RUNNER UP SCORE
+16)TUPLES
+17)ITER TOOLS.PERMUTATION()
