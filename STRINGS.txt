@@ -1,0 +1,141 @@
+1)SWITCH CASE (ALPHABETS)
+def swap_case(s):
+    result = ""
+    for char in s:
+        if char.isupper():
+            result += char.lower()
+        elif char.islower():
+            result += char.upper()
+        else:
+            result += char
+    return result
+
+
+if __name__ == '__main__':
+    s = input()
+    result = swap_case(s)
+    print(result)
+
+2)SPLIT AND JOIN
+def split_and_join(line):
+    return "-".join(line.split(" "))
+
+if __name__ == '__main__':
+    line = input()
+    result = split_and_join(line)
+    print(result)
+
+3)WHTAS YOUR NAME?
+def print_full_name(first, last):
+    print(f"Hello {first} {last}! You just delved into python.")
+
+if __name__ == '__main__':
+    first_name = input()
+    last_name = input()
+    print_full_name(first_name, last_name)
+
+4)MUTATE STRING
+def mutate_string(string, position, character):
+    return string[:position] + character + string[position+1:]
+
+if __name__ == '__main__':
+    s = input()
+    i, c = input().split()
+    s_new = mutate_string(s, int(i), c)
+    print(s_new)
+
+5)FIND A STRING 
+def count_substring(string, sub_string):
+    count = 0
+    for i in range(len(string) - len(sub_string) + 1):
+        if string[i:i+len(sub_string)] == sub_string:
+            count += 1
+    return count
+if __name__ == '__main__':
+    string = input().strip()
+    sub_string = input().strip()
+    
+    count = count_substring(string, sub_string)
+    print(count)
+
+6)STRING VALIDATORS
+
+    
+if __name__ == '__main__':
+    s = input()
+
+    print(any(c.isalnum() for c in s))
+    print(any(c.isalpha() for c in s))
+    print(any(c.isdigit() for c in s))
+    print(any(c.islower() for c in s))
+    print(any(c.isupper() for c in s))
+
+7)TEXT WRAP
+import textwrap
+
+def wrap(string, max_width):
+    result = textwrap.wrap(string, max_width)
+    return "\n".join(result)
+
+if __name__ == '__main__':
+    string, max_width = input(), int(input())
+    result = wrap(string, max_width)
+    print(result)
+
+8)DESIGNER DOOR MAT
+
+n, m = map(int, input().split())
+
+# Upper Part
+for i in range(1, n, 2):
+    print(('.|.' * i).center(m, '-'))
+
+# Middle Part
+print('WELCOME'.center(m, '-'))
+
+# Lower Part
+for i in range(n-2, 0, -2):
+    print(('.|.' * i).center(m, '-'))
+
+9)STRING FORMATTING
+def print_formatted(number):
+    width = len(bin(number)[2:])
+
+    for i in range(1, number + 1):
+        decimal = str(i)
+        octal = oct(i)[2:]
+        hexadecimal = hex(i)[2:].upper()
+        binary = bin(i)[2:]
+
+        print(decimal.rjust(width), octal.rjust(width), hexadecimal.rjust(width), binary.rjust(width))
+if __name__ == '__main__':
+    n = int(input())
+    print_formatted(n)
+
+10)CAPITALIZE 
+#!/bin/python3
+
+import math
+import os
+import random
+import re
+import sys
+
+import os
+
+def solve(s):
+    return ' '.join(word.capitalize() for word in s.split(' '))
+
+
+if __name__ == '__main__':
+    fptr = open(os.environ['OUTPUT_PATH'], 'w')
+
+    s = input()
+
+    result = solve(s)
+
+    fptr.write(result + '\n')
+
+    fptr.close()
+
+
