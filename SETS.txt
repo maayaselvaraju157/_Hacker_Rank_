@@ -1,0 +1,88 @@
+1)SYMMETRIC DIFFERENCE
+
+# Enter your code here. Read input from STDIN. Print output to STDOUT
+
+m = int(input())
+a = set(map(int, input().split()))
+
+n = int(input())
+b = set(map(int, input().split()))
+
+result = sorted(a.symmetric_difference(b))
+
+for num in result:
+    print(num)
+
+
+2)NO IDEA!
+
+# Enter your code here. Read input from STDIN. Print output to STDOUT
+
+n, m = map(int, input().split())
+
+arr = list(map(int, input().split()))
+
+a = set(map(int, input().split()))
+b = set(map(int, input().split()))
+
+happiness = 0
+
+for num in arr:
+    if num in a:
+        happiness += 1
+    elif num in b:
+        happiness -= 1
+
+print(happiness)
+
+3)SET.ADD()
+
+# Enter your code here. Read input from STDIN. Print output to STDOUT
+
+n = int(input())
+
+countries = set()
+
+for i in range(n):
+    country = input()
+    countries.add(country)
+
+print(len(countries))
+
+
+4)SET.DISCARD(),REMOVE(),POP()
+
+n = int(input())
+s = set(map(int, input().split()))
+
+for i in range(int(input())):
+    command = input().split()
+
+    if command[0] == "pop":
+        s.pop()
+
+    elif command[0] == "remove":
+        x = int(command[1])
+        if x in s:
+            s.remove(x)
+
+    elif command[0] == "discard":
+        s.discard(int(command[1]))
+
+print(sum(s))
+
+
+5)SET.INTERSECTION()
+
+# Enter your code here. Read input from STDIN. Print output to STDOUT
+
+n = int(input())
+english = set(map(int, input().split()))
+
+m = int(input())
+french = set(map(int, input().split()))
+
+result = english.intersection(french)
+
+print(len(result))
+
