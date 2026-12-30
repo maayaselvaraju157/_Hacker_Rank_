@@ -1,0 +1,108 @@
+1)ARRAYS
+import numpy
+
+def arrays(arr):
+    return numpy.array(arr, dtype=float)[::-1]
+
+arr = input().strip().split(' ')
+result = arrays(arr)
+print(result)
+
+2)SHAPE AND RESHAPE
+import numpy
+
+arr = numpy.array(input().split(), int)
+print(numpy.reshape(arr, (3, 3)))
+
+3)TRANSPOSE AND FLATTEN
+import numpy
+
+n, m = map(int, input().split())
+
+arr = numpy.array([input().split() for i in range(n)], int)
+
+print(numpy.transpose(arr))
+print(arr.flatten())
+
+4)CONCATENATE
+import numpy
+
+n, m, p = map(int, input().split())
+
+arr1 = numpy.array([input().split() for i in range(n)], int)
+arr2 = numpy.array([input().split() for i in range(m)], int)
+
+print(numpy.concatenate((arr1, arr2), axis=0))
+
+
+5)ZEROS AND ONES
+import numpy
+
+shape = tuple(map(int, input().split()))
+
+print(numpy.zeros(shape, dtype=int))
+print(numpy.ones(shape, dtype=int))
+
+
+6)EYES AND IDENTITY
+import numpy
+
+numpy.set_printoptions(legacy='1.13')
+
+n, m = map(int, input().split())
+
+print(numpy.eye(n, m))
+
+
+7)ARRAY AND MATHEMATICS
+import numpy
+
+n, m = map(int, input().split())
+
+a = numpy.array([input().split() for i in range(n)], int)
+b = numpy.array([input().split() for i in range(n)], int)
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a // b)
+print(a % b)
+print(a ** b)
+
+
+8)FLOOR,CEIL,RINT
+import numpy
+
+numpy.set_printoptions(legacy='1.13')
+
+a = numpy.array(input().split(), float)
+
+print(numpy.floor(a))
+print(numpy.ceil(a))
+print(numpy.rint(a))
+
+
+9)MIN AND MAX
+import numpy
+
+n, m = map(int, input().split())
+
+arr = numpy.array([input().split() for i in range(n)], int)
+
+result = numpy.min(arr, axis=1)
+
+print(numpy.max(result))
+
+
+10)MEAN,VAR AND STD
+import numpy
+
+n, m = map(int, input().split())
+
+arr = numpy.array([input().split() for i in range(n)], int)
+
+print(numpy.mean(arr, axis=1))
+print(numpy.var(arr, axis=0))
+print(numpy.std(arr))
+
+
